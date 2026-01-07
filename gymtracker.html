@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEW BOSS FITNESS CLUB</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, #ff6b35, #f7931e, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.3);
+        }
+       
+
+        header p {
+            color: #888;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: #ff6b35;
+        }
+
+        .stat-card p {
+            color: #aaa;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card.active h3 {
+            color: #00d26a;
+        }
+
+        .stat-card.expired h3 {
+            color: #ff4757;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            height: fit-content;
+        }
+
+        .form-section h2 {
+            color: #ff6b35;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h2::before {
+            content: '💪';
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: #666;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .table-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .table-section h2 {
+            color: #ff6b35;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-section h2::before {
+            content: '📋';
+        }
+
+        /* Search Box Styles */
+        .search-container {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 16px 50px 16px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .search-box::placeholder {
+            color: #777;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 1.2rem;
+            pointer-events: none;
+            transition: color 0.3s;
+        }
+
+        .search-box:focus + .search-icon {
+            color: #ff6b35;
+        }
+
+        .search-results-info {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            background: rgba(255, 107, 53, 0.1);
+            border-left: 3px solid #ff6b35;
+            border-radius: 8px;
+            color: #ff6b35;
+            font-size: 0.9rem;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .search-results-info.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        thead th {
+            background: rgba(255, 107, 53, 0.2);
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #ff6b35;
+            border-bottom: 2px solid rgba(255, 107, 53, 0.3);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        tbody tr.highlight {
+            background: rgba(255, 107, 53, 0.15);
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        tbody tr.hidden {
+            display: none;
+        }
+
+        tbody td {
+            padding: 15px 12px;
+            font-size: 0.95rem;
+        }
+
+        .highlight-text {
+            background: rgba(255, 204, 0, 0.3);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-active {
+            background: rgba(0, 210, 106, 0.2);
+            color: #00d26a;
+            border: 1px solid rgba(0, 210, 106, 0.4);
+        }
+
+        .status-expired {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+            border: 1px solid rgba(255, 71, 87, 0.4);
+        }
+
+        .row-expired {
+            background: rgba(255, 71, 87, 0.08) !important;
+        }
+
+        .row-active {
+            background: rgba(0, 210, 106, 0.05);
+        }
+
+        .delete-btn {
+            background: rgba(255, 71, 87, 0.2);
+            border: 1px solid rgba(255, 71, 87, 0.4);
+            color: #ff4757;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .delete-btn:hover {
+            background: rgba(255, 71, 87, 0.4);
+            transform: scale(1.05);
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .no-data::before {
+            content: '🏋️';
+            display: block;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            color: #ff6b35;
+            font-size: 1.1rem;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        .no-results::before {
+            content: '🔍';
+            display: block;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .notification-banner {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff4757, #c0392b);
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.4);
+            animation: slideIn 0.5s ease, fadeOut 0.5s ease 4.5s forwards;
+            z-index: 1000;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+        }
+
+        .notification-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ccc;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            margin-top: 15px;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .notification-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .end-date-preview {
+            margin-top: 8px;
+            padding: 10px;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 8px;
+            color: #ff6b35;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .end-date-preview.show {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .stat-card {
+                padding: 15px 25px;
+            }
+
+            .stat-card h3 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NEW BOSS FITNESS CLUB</h1>
+            <h3 class="prop">Proprieter - MANIVANNAN</h3>
+            <h3 class="mob">MOBILE - 9003836203 </h3>
+            <p>Gym membership tracker</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <h3 id="totalMembers">0</h3>
+                <p>Total Members</p>
+            </div>
+            <div class="stat-card active">
+                <h3 id="activeMembers">0</h3>
+                <p>Active</p>
+            </div>
+            <div class="stat-card expired">
+                <h3 id="expiredMembers">0</h3>
+                <p>Expired</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Add New Member</h2>
+                <form id="memberForm">
+                    <div class="form-group">
+                        <label for="memberName">Member Name</label>
+                        <input type="text" id="memberName" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input type="tel" id="phoneNumber" placeholder="Enter phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="startDate">Plan Start Date</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Plan Duration (Days)</label>
+                        <input type="number" id="duration" placeholder="e.g., 30, 60, 90" min="1" required>
+                        <div class="end-date-preview" id="endDatePreview">
+                            End Date: <strong id="calculatedEndDate"></strong>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Add Member</button>
+                </form>
+                <button class="notification-btn" id="enableNotifications">
+                    🔔 Enable Browser Notifications
+                </button>
+            </div>
+
+            <div class="table-section">
+                <h2>Member Dashboard</h2>
+                
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-box" 
+                        placeholder="Search by name or phone number..."
+                        autocomplete="off"
+                    >
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div class="search-results-info" id="searchResultsInfo"></div>
+
+                <div class="table-wrapper">
+                    <table id="membersTable">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersBody">
+                        </tbody>
+                    </table>
+                    <div class="no-data" id="noData">
+                        No members registered yet.<br>Add your first member!
+                    </div>
+                    <div class="no-results" id="noResults">
+                        No members found matching your search.<br>Try a different search term.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>NEW BOSS FITNESS CLUB &copy; 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        const memberForm = document.getElementById('memberForm');
+        const membersBody = document.getElementById('membersBody');
+        const noData = document.getElementById('noData');
+        const noResults = document.getElementById('noResults');
+        const searchInput = document.getElementById('searchInput');
+        const searchResultsInfo = document.getElementById('searchResultsInfo');
+        const startDateInput = document.getElementById('startDate');
+        const durationInput = document.getElementById('duration');
+        const endDatePreview = document.getElementById('endDatePreview');
+        const calculatedEndDate = document.getElementById('calculatedEndDate');
+        const enableNotificationsBtn = document.getElementById('enableNotifications');
+
+        function getMembers() {
+            const members = localStorage.getItem('gymMembers');
+            return members ? JSON.parse(members) : [];
+        }
+
+        function saveMembers(members) {
+            localStorage.setItem('gymMembers', JSON.stringify(members));
+        }
+
+        function generateId() {
+            return 'MEM' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substr(2, 3).toUpperCase();
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function calculateEndDate(startDate, duration) {
+            const start = new Date(startDate);
+            const end = new Date(start);
+            end.setDate(start.getDate() + parseInt(duration));
+            return end.toISOString().split('T')[0];
+        }
+
+        function isExpired(endDate) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const end = new Date(endDate);
+            end.setHours(0, 0, 0, 0);
+            return end < today;
+        }
+
+        function updateStats() {
+            const members = getMembers();
+            const total = members.length;
+            const expired = members.filter(m => isExpired(m.endDate)).length;
+            const active = total - expired;
+
+            document.getElementById('totalMembers').textContent = total;
+            document.getElementById('activeMembers').textContent = active;
+            document.getElementById('expiredMembers').textContent = expired;
+        }
+
+        function highlightText(text, searchTerm) {
+            if (!searchTerm) return text;
+            
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            return text.replace(regex, '<span class="highlight-text">$1</span>');
+        }
+
+        function searchMembers(searchTerm) {
+            const members = getMembers();
+            const rows = membersBody.querySelectorAll('tr');
+            
+            if (!searchTerm.trim()) {
+                rows.forEach(row => {
+                    row.classList.remove('hidden', 'highlight');
+                });
+                noResults.classList.remove('show');
+                searchResultsInfo.classList.remove('show');
+                noData.style.display = members.length === 0 ? 'block' : 'none';
+                return;
+            }
+
+            const term = searchTerm.toLowerCase();
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const name = row.dataset.memberName || '';
+                const phone = row.dataset.memberPhone || '';
+
+                const matches = 
+                    name.toLowerCase().includes(term) ||
+                    phone.toLowerCase().includes(term);
+
+                if (matches) {
+                    row.classList.remove('hidden');
+                    row.classList.add('highlight');
+                    visibleCount++;
+                } else {
+                    row.classList.add('hidden');
+                    row.classList.remove('highlight');
+                }
+            });
+
+            noData.style.display = 'none';
+            
+            if (visibleCount === 0) {
+                noResults.classList.add('show');
+                searchResultsInfo.classList.remove('show');
+            } else {
+                noResults.classList.remove('show');
+                searchResultsInfo.textContent = `Found ${visibleCount} member${visibleCount !== 1 ? 's' : ''} matching "${searchTerm}"`;
+                searchResultsInfo.classList.add('show');
+            }
+        }
+
+        searchInput.addEventListener('input', function(e) {
+            searchMembers(e.target.value);
+        });
+
+        function renderMembers() {
+            const members = getMembers();
+            membersBody.innerHTML = '';
+
+            if (members.length === 0) {
+                noData.style.display = 'block';
+                noResults.classList.remove('show');
+                searchResultsInfo.classList.remove('show');
+                return;
+            }
+
+            noData.style.display = 'none';
+            members.sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
+
+            members.forEach((member, index) => {
+                const expired = isExpired(member.endDate);
+                const row = document.createElement('tr');
+                row.className = expired ? 'row-expired' : 'row-active';
+                row.dataset.memberId = member.id;
+                row.dataset.memberName = member.name;
+                row.dataset.memberPhone = member.phone;
+                row.dataset.serialNo = index + 1;
+
+                row.innerHTML = `
+                    <td><strong>${index + 1}</strong></td>
+                    <td><strong>${member.name}</strong></td>
+                    <td>${member.phone}</td>
+                    <td>${formatDate(member.startDate)}</td>
+                    <td>${formatDate(member.endDate)}</td>
+                    <td>
+                        <span class="status-badge ${expired ? 'status-expired' : 'status-active'}">
+                            ${expired ? 'Expired' : 'Active'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteMember('${member.id}')">
+                            Delete
+                        </button>
+                    </td>
+                `;
+
+                membersBody.appendChild(row);
+            });
+
+            updateStats();
+            
+            if (searchInput.value.trim()) {
+                searchMembers(searchInput.value);
+            }
+        }
+
+        function addMember(name, phone, startDate, duration) {
+            const members = getMembers();
+            const endDate = calculateEndDate(startDate, duration);
+
+            const newMember = {
+                id: generateId(),
+                name: name.trim(),
+                phone: phone.trim(),
+                startDate: startDate,
+                endDate: endDate,
+                duration: parseInt(duration)
+            };
+
+            members.push(newMember);
+            saveMembers(members);
+            renderMembers();
+        }
+
+        function deleteMember(id) {
+            if (!confirm('Are you sure you want to delete this member?')) return;
+
+            let members = getMembers();
+            members = members.filter(m => m.id !== id);
+            saveMembers(members);
+
+            let notified = localStorage.getItem('notifiedExpired');
+            if (notified) {
+                notified = JSON.parse(notified).filter(nId => nId !== id);
+                localStorage.setItem('notifiedExpired', JSON.stringify(notified));
+            }
+
+            renderMembers();
+        }
+
+        function showNotification(memberName) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Gym Membership Alert 🏋️', {
+                    body: `Membership expired for ${memberName}`,
+                    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🏋️</text></svg>'
+                });
+            }
+        }
+
+        function showBannerNotification(memberName) {
+            const existingBanner = document.querySelector('.notification-banner');
+            if (existingBanner) {
+                existingBanner.remove();
+            }
+
+            const banner = document.createElement('div');
+            banner.className = 'notification-banner';
+            banner.innerHTML = `⚠️ Membership expired for <strong>${memberName}</strong>`;
+            document.body.appendChild(banner);
+
+            setTimeout(() => {
+                if (banner.parentNode) {
+                    banner.remove();
+                }
+            }, 5000);
+        }
+
+        function checkExpiredMemberships() {
+            const members = getMembers();
+            const notifiedKey = 'notifiedExpired';
+            let notified = localStorage.getItem(notifiedKey);
+            notified = notified ? JSON.parse(notified) : [];
+
+            members.forEach(member => {
+                if (isExpired(member.endDate) && !notified.includes(member.id)) {
+                    showNotification(member.name);
+                    showBannerNotification(member.name);
+                    notified.push(member.id);
+                }
+            });
+
+            localStorage.setItem(notifiedKey, JSON.stringify(notified));
+        }
+
+        memberForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('memberName').value;
+            const phone = document.getElementById('phoneNumber').value;
+            const startDate = document.getElementById('startDate').value;
+            const duration = document.getElementById('duration').value;
+
+            if (!name.trim() || !phone.trim() || !startDate || !duration) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            addMember(name, phone, startDate, duration);
+            memberForm.reset();
+            endDatePreview.classList.remove('show');
+            searchInput.value = '';
+        });
+
+        function updateEndDatePreview() {
+            const startDate = startDateInput.value;
+            const duration = durationInput.value;
+
+            if (startDate && duration && parseInt(duration) > 0) {
+                const endDate = calculateEndDate(startDate, duration);
+                calculatedEndDate.textContent = formatDate(endDate);
+                endDatePreview.classList.add('show');
+            } else {
+                endDatePreview.classList.remove('show');
+            }
+        }
+
+        startDateInput.addEventListener('change', updateEndDatePreview);
+        durationInput.addEventListener('input', updateEndDatePreview);
+
+        enableNotificationsBtn.addEventListener('click', function() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        alert('Notifications enabled! You will be notified about expired memberships.');
+                        enableNotificationsBtn.textContent = '✅ Notifications Enabled';
+                        enableNotificationsBtn.style.borderColor = '#00d26a';
+                        enableNotificationsBtn.style.color = '#00d26a';
+                    } else {
+                        alert('Notification permission denied. Please enable it in your browser settings.');
+                    }
+                });
+            } else {
+                alert('Your browser does not support notifications.');
+            }
+        });
+
+        function init() {
+            const today = new Date().toISOString().split('T')[0];
+            startDateInput.value = today;
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                enableNotificationsBtn.textContent = '✅ Notifications Enabled';
+                enableNotificationsBtn.style.borderColor = '#00d26a';
+                enableNotificationsBtn.style.color = '#00d26a';
+            }
+
+            renderMembers();
+
+            setTimeout(() => {
+                checkExpiredMemberships();
+            }, 1000);
+        }
+
+        init();
+    </script>
+</body>
+</html>
